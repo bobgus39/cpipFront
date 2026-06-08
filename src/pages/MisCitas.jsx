@@ -6,7 +6,7 @@ import { motion } from 'framer-motion'
 
 const STATUS_CONFIG = {
   confirmada: { label: 'Confirmada', classes: 'bg-emerald-100 text-emerald-700 border border-emerald-200' },
-  pendiente:  { label: 'Pendiente',  classes: 'bg-amber-100 text-amber-700 border border-amber-200' },
+  pendiente:  { label: 'Pendiente',  classes: 'bg-orange-100 text-orange-700 border border-orange-200' },
   cancelada:  { label: 'Cancelada',  classes: 'bg-red-100 text-red-600 border border-red-200' },
   completada: { label: 'Completada', classes: 'bg-slate-100 text-slate-600 border border-slate-200' },
 }
@@ -38,7 +38,7 @@ export default function MisCitas() {
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <Spinner color="primary" size="lg" />
+        <Spinner color="warning" size="lg" />
       </div>
     )
   }
@@ -47,10 +47,10 @@ export default function MisCitas() {
     <div className="min-h-screen bg-slate-50">
       {/* Hero */}
       <section className="hero-gradient pt-36 pb-16 text-center relative overflow-hidden">
-        <div className="absolute top-0 right-16 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-16 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="container-custom relative z-10">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="inline-block glass text-teal-300 text-sm font-semibold px-4 py-2 rounded-full mb-5">
+            <span className="inline-block glass text-orange-300 text-sm font-semibold px-4 py-2 rounded-full mb-5">
               Tu cuenta
             </span>
             <h1 className="text-4xl md:text-5xl font-black text-white mb-4">Mis Citas</h1>
@@ -76,7 +76,7 @@ export default function MisCitas() {
               </p>
               <Link
                 to="/citas"
-                className="inline-block bg-gradient-to-r from-blue-600 to-teal-600 text-white font-black px-8 py-4 rounded-2xl shadow-lg shadow-blue-500/20 hover:-translate-y-0.5 transition-all duration-200"
+                className="inline-block bg-gradient-to-r from-orange-600 to-orange-800 text-white font-black px-8 py-4 rounded-2xl shadow-lg shadow-orange-500/20 hover:-translate-y-0.5 transition-all duration-200"
               >
                 Agendar Primera Cita
               </Link>
@@ -97,7 +97,7 @@ export default function MisCitas() {
                     transition={{ delay: i * 0.07 }}
                     className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200"
                   >
-                    <div className="h-1 bg-gradient-to-r from-blue-500 to-teal-500" />
+                    <div className="h-1 bg-gradient-to-r from-orange-500 to-orange-700" />
                     <div className="p-6 md:p-8">
                       <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                         <div>
@@ -108,14 +108,12 @@ export default function MisCitas() {
                           {status.label}
                         </span>
                       </div>
-
                       {cita.notas && (
                         <div className="bg-gray-50 rounded-xl p-4 mb-4">
                           <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Notas</p>
                           <p className="text-sm text-gray-700">{cita.notas}</p>
                         </div>
                       )}
-
                       {cita.estado === 'pendiente' && (
                         <button
                           onClick={() => handleCancelar(cita.id)}
@@ -129,15 +127,10 @@ export default function MisCitas() {
                 )
               })}
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="text-center pt-4"
-              >
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="text-center pt-4">
                 <Link
                   to="/citas"
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-teal-600 text-white font-bold px-6 py-3 rounded-xl shadow-md hover:-translate-y-0.5 transition-all duration-200"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-orange-800 text-white font-bold px-6 py-3 rounded-xl shadow-md hover:-translate-y-0.5 transition-all duration-200"
                 >
                   + Nueva cita
                 </Link>

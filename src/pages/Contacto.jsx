@@ -3,16 +3,14 @@ import { contactoService } from '../services/api'
 import { motion } from 'framer-motion'
 
 const contactInfo = [
-  { icon: '📍', label: 'Ubicación', value: 'Ibi, Alicante, España' },
-  { icon: '📞', label: 'Teléfono', value: '+34 666 123 456', href: 'tel:+34666123456' },
-  { icon: '✉️', label: 'Email', value: 'info@podologiacpip.es', href: 'mailto:info@podologiacpip.es' },
-  { icon: '🕐', label: 'Horario', value: 'Lun–Vie: 9:00–19:00 · Sáb: 10:00–14:00' },
+  { icon: '📍', label: 'Ubicación',  value: 'Ibi, Alicante, España' },
+  { icon: '📞', label: 'Teléfono',   value: '+34 666 123 456',        href: 'tel:+34666123456' },
+  { icon: '✉️', label: 'Email',      value: 'info@podologiacpip.es',  href: 'mailto:info@podologiacpip.es' },
+  { icon: '🕐', label: 'Horario',    value: 'Lun–Vie: 9:00–19:00 · Sáb: 10:00–14:00' },
 ]
 
 export default function Contacto() {
-  const [formData, setFormData] = useState({
-    nombre: '', email: '', telefono: '', asunto: '', mensaje: '',
-  })
+  const [formData, setFormData] = useState({ nombre: '', email: '', telefono: '', asunto: '', mensaje: '' })
   const [submitting, setSubmitting] = useState(false)
   const [sent, setSent] = useState(false)
 
@@ -43,15 +41,15 @@ export default function Contacto() {
     <div>
       {/* Hero */}
       <section className="hero-gradient pt-36 pb-24 text-center relative overflow-hidden">
-        <div className="absolute top-10 right-16 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-10 right-16 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-10 w-64 h-64 bg-black/20 rounded-full blur-3xl pointer-events-none" />
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="container-custom relative z-10"
         >
-          <span className="inline-block glass text-teal-300 text-sm font-semibold px-4 py-2 rounded-full mb-6">
+          <span className="inline-block glass text-orange-300 text-sm font-semibold px-4 py-2 rounded-full mb-6">
             Estamos para ayudarte
           </span>
           <h1 className="text-5xl md:text-6xl font-black text-white mb-6">Contáctanos</h1>
@@ -81,14 +79,14 @@ export default function Contacto() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-blue-100 hover:shadow-md transition-all duration-200"
+                  className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-orange-100 hover:shadow-md transition-all duration-200"
                 >
                   <div className="flex items-start gap-4">
                     <span className="text-2xl mt-0.5">{item.icon}</span>
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">{item.label}</p>
                       {item.href ? (
-                        <a href={item.href} className="font-semibold text-gray-800 hover:text-blue-600 transition-colors">
+                        <a href={item.href} className="font-semibold text-gray-800 hover:text-orange-600 transition-colors">
                           {item.value}
                         </a>
                       ) : (
@@ -99,10 +97,10 @@ export default function Contacto() {
                 </motion.div>
               ))}
 
-              <div className="bg-gradient-to-br from-blue-600 to-teal-600 rounded-2xl p-6 text-white mt-4">
+              <div className="bg-gradient-to-br from-orange-600 to-orange-800 rounded-2xl p-6 text-white mt-4">
                 <p className="text-2xl mb-3">💬</p>
                 <h3 className="font-black text-lg mb-2">Respuesta rápida</h3>
-                <p className="text-blue-100 text-sm leading-relaxed">
+                <p className="text-orange-100 text-sm leading-relaxed">
                   Solemos responder en menos de 2 horas durante horario de atención.
                 </p>
               </div>
@@ -125,12 +123,10 @@ export default function Contacto() {
                   >
                     <div className="text-7xl mb-6">✅</div>
                     <h3 className="text-2xl font-black mb-3">¡Mensaje enviado!</h3>
-                    <p className="text-gray-500 mb-8">
-                      Gracias por contactarnos. Nos pondremos en contacto contigo en breve.
-                    </p>
+                    <p className="text-gray-500 mb-8">Gracias por contactarnos. Nos pondremos en contacto contigo en breve.</p>
                     <button
                       onClick={() => setSent(false)}
-                      className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl transition-all duration-200"
+                      className="bg-orange-600 hover:bg-orange-700 text-white font-bold px-6 py-3 rounded-xl transition-all duration-200"
                     >
                       Enviar otro mensaje
                     </button>
@@ -141,52 +137,31 @@ export default function Contacto() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-semibold text-gray-700 mb-1.5">Nombre *</label>
-                        <input
-                          type="text" name="nombre" value={formData.nombre}
-                          onChange={handleInputChange} required
-                          className="input-modern" placeholder="Tu nombre"
-                        />
+                        <input type="text" name="nombre" value={formData.nombre} onChange={handleInputChange} required className="input-modern" placeholder="Tu nombre" />
                       </div>
                       <div>
                         <label className="block text-sm font-semibold text-gray-700 mb-1.5">Email *</label>
-                        <input
-                          type="email" name="email" value={formData.email}
-                          onChange={handleInputChange} required
-                          className="input-modern" placeholder="tu@email.com"
-                        />
+                        <input type="email" name="email" value={formData.email} onChange={handleInputChange} required className="input-modern" placeholder="tu@email.com" />
                       </div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-semibold text-gray-700 mb-1.5">Teléfono</label>
-                        <input
-                          type="tel" name="telefono" value={formData.telefono}
-                          onChange={handleInputChange}
-                          className="input-modern" placeholder="+34 ..."
-                        />
+                        <input type="tel" name="telefono" value={formData.telefono} onChange={handleInputChange} className="input-modern" placeholder="+34 ..." />
                       </div>
                       <div>
                         <label className="block text-sm font-semibold text-gray-700 mb-1.5">Asunto *</label>
-                        <input
-                          type="text" name="asunto" value={formData.asunto}
-                          onChange={handleInputChange} required
-                          className="input-modern" placeholder="¿En qué te ayudamos?"
-                        />
+                        <input type="text" name="asunto" value={formData.asunto} onChange={handleInputChange} required className="input-modern" placeholder="¿En qué te ayudamos?" />
                       </div>
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-1.5">Mensaje *</label>
-                      <textarea
-                        name="mensaje" value={formData.mensaje}
-                        onChange={handleInputChange} required
-                        rows="5" placeholder="Cuéntanos cómo podemos ayudarte..."
-                        className="input-modern resize-none"
-                      />
+                      <textarea name="mensaje" value={formData.mensaje} onChange={handleInputChange} required rows="5" placeholder="Cuéntanos cómo podemos ayudarte..." className="input-modern resize-none" />
                     </div>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white font-black py-4 rounded-2xl transition-all duration-300 shadow-xl shadow-blue-500/20 hover:shadow-blue-500/30 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed text-lg"
+                      className="w-full bg-gradient-to-r from-orange-600 to-orange-800 hover:from-orange-700 hover:to-orange-900 text-white font-black py-4 rounded-2xl transition-all duration-300 shadow-xl shadow-orange-500/20 hover:shadow-orange-500/30 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed text-lg"
                     >
                       {submitting ? 'Enviando...' : 'Enviar mensaje'}
                     </button>

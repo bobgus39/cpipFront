@@ -27,27 +27,27 @@ const featuredServices = [
     title: 'Consulta Inicial',
     desc: 'Evaluación completa y diagnóstico personalizado para comenzar tu tratamiento correcto.',
     price: 'Desde €50',
-    accent: 'from-blue-500 to-indigo-600',
-    bg: 'bg-blue-50',
-    border: 'border-blue-100',
+    accent: 'from-orange-500 to-orange-700',
+    bg: 'bg-orange-50',
+    border: 'border-orange-100',
   },
   {
     icon: '✂️',
     title: 'Eliminación de Callos',
     desc: 'Tratamiento profesional y seguro para eliminar callos y durezas con alivio inmediato.',
     price: 'Desde €35',
-    accent: 'from-teal-500 to-cyan-600',
-    bg: 'bg-teal-50',
-    border: 'border-teal-100',
+    accent: 'from-amber-500 to-orange-600',
+    bg: 'bg-amber-50',
+    border: 'border-amber-100',
   },
   {
     icon: '🦠',
     title: 'Tratamiento de Hongos',
     desc: 'Protocolo especializado y efectivo con seguimiento personalizado y resultados visibles.',
     price: 'Desde €60',
-    accent: 'from-violet-500 to-purple-600',
-    bg: 'bg-violet-50',
-    border: 'border-violet-100',
+    accent: 'from-orange-700 to-red-700',
+    bg: 'bg-red-50',
+    border: 'border-red-100',
   },
 ]
 
@@ -64,21 +64,21 @@ const testimonials = [
     initials: 'MG',
     text: 'Llevaba años con problemas en los pies y en pocas sesiones noté un cambio increíble. El trato es excelente y muy profesional.',
     stars: 5,
-    color: 'from-blue-400 to-teal-400',
+    color: 'from-orange-400 to-orange-600',
   },
   {
     name: 'Carlos Martínez',
     initials: 'CM',
     text: 'Profesionales de primera. El ambiente es muy cómodo y los resultados hablan por sí solos. Totalmente recomendable.',
     stars: 5,
-    color: 'from-violet-400 to-pink-400',
+    color: 'from-amber-500 to-orange-600',
   },
   {
     name: 'Ana López',
     initials: 'AL',
     text: 'Las plantillas personalizadas cambiaron mi vida. Ahora puedo caminar sin dolor. No imagino cómo aguanté tanto tiempo sin venir.',
     stars: 5,
-    color: 'from-amber-400 to-orange-400',
+    color: 'from-orange-600 to-red-600',
   },
 ]
 
@@ -87,15 +87,15 @@ export default function Home() {
     <div className="overflow-x-hidden">
       {/* ── HERO ── */}
       <section className="hero-gradient min-h-screen flex items-center relative overflow-hidden">
-        <div className="absolute top-1/4 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-1/4 left-10 w-72 h-72 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-blue-900/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 right-10 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-1/4 left-10 w-72 h-72 bg-orange-800/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-black/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="container-custom relative z-10 pt-20 pb-16">
           <div className="max-w-3xl mx-auto text-center">
             <motion.div {...fadeUp(0)} className="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-8">
-              <span className="w-2 h-2 bg-teal-400 rounded-full animate-pulse" />
-              <span className="text-teal-300 text-sm font-medium">Clínica especializada · Ibi, Alicante</span>
+              <span className="w-2 h-2 bg-orange-400 rounded-full animate-pulse" />
+              <span className="text-orange-300 text-sm font-medium">Clínica especializada · Ibi, Alicante</span>
             </motion.div>
 
             <motion.h1
@@ -113,7 +113,7 @@ export default function Home() {
             <motion.div {...fadeUp(0.3)} className="flex flex-wrap gap-4 justify-center">
               <Link
                 to="/citas"
-                className="bg-gradient-to-r from-blue-500 to-teal-500 hover:from-blue-600 hover:to-teal-600 text-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 shadow-2xl shadow-blue-500/20 hover:shadow-teal-500/30 hover:-translate-y-1 text-lg"
+                className="bg-gradient-to-r from-orange-500 to-orange-700 hover:from-orange-600 hover:to-orange-800 text-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 shadow-2xl shadow-orange-500/20 hover:shadow-orange-600/30 hover:-translate-y-1 text-lg"
               >
                 Agendar Cita Gratis
               </Link>
@@ -167,9 +167,7 @@ export default function Home() {
             {featuredServices.map((s, i) => (
               <motion.div key={i} {...fadeUpView(i * 0.12)} className="card-lift group">
                 <div className={`bg-white rounded-3xl p-8 border ${s.border} shadow-sm h-full flex flex-col`}>
-                  <div
-                    className={`w-14 h-14 ${s.bg} rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform duration-300`}
-                  >
+                  <div className={`w-14 h-14 ${s.bg} rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform duration-300`}>
                     {s.icon}
                   </div>
                   <h3 className="text-xl font-bold mb-3">{s.title}</h3>
@@ -193,7 +191,7 @@ export default function Home() {
           <motion.div {...fadeUpView(0.3)} className="text-center mt-12">
             <Link
               to="/servicios"
-              className="inline-flex items-center gap-2 text-blue-600 font-bold hover:gap-4 transition-all duration-300 text-lg"
+              className="inline-flex items-center gap-2 text-orange-600 font-bold hover:gap-4 transition-all duration-300 text-lg"
             >
               Ver todos los servicios
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -214,7 +212,7 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              <span className="section-label !text-teal-600">Por qué elegirnos</span>
+              <span className="section-label">Por qué elegirnos</span>
               <h2 className="text-4xl md:text-5xl font-black mb-8">
                 La diferencia está en los detalles
               </h2>
@@ -226,7 +224,7 @@ export default function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
-                    className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-blue-100 hover:shadow-md transition-all duration-200"
+                    className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-orange-100 hover:shadow-md transition-all duration-200"
                   >
                     <span className="text-2xl mb-3 block">{r.icon}</span>
                     <h4 className="font-bold mb-1 text-gray-900">{r.title}</h4>
@@ -242,17 +240,17 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              <div className="bg-gradient-to-br from-blue-600 via-blue-700 to-teal-600 rounded-3xl p-10 text-white text-center relative overflow-hidden shadow-2xl shadow-blue-500/20">
+              <div className="bg-gradient-to-br from-orange-600 via-orange-700 to-red-800 rounded-3xl p-10 text-white text-center relative overflow-hidden shadow-2xl shadow-orange-500/20">
                 <div className="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -translate-y-24 translate-x-24" />
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/5 rounded-full translate-y-16 -translate-x-16" />
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-black/10 rounded-full translate-y-16 -translate-x-16" />
                 <div className="text-8xl mb-6 animate-float relative z-10">🦶</div>
                 <h3 className="text-2xl font-black mb-4 relative z-10">Tu bienestar, nuestra prioridad</h3>
-                <p className="text-blue-200 mb-8 leading-relaxed relative z-10">
+                <p className="text-orange-200 mb-8 leading-relaxed relative z-10">
                   Cada visita a nuestra clínica es una experiencia pensada para que salgas sintiéndote mejor desde el primer momento.
                 </p>
                 <Link
                   to="/citas"
-                  className="bg-white text-blue-700 font-black px-8 py-3.5 rounded-2xl hover:bg-blue-50 transition-all duration-200 inline-block shadow-lg relative z-10"
+                  className="bg-white text-orange-700 font-black px-8 py-3.5 rounded-2xl hover:bg-orange-50 transition-all duration-200 inline-block shadow-lg relative z-10"
                 >
                   Reservar ahora
                 </Link>
@@ -266,7 +264,7 @@ export default function Home() {
       <section className="py-24 bg-white">
         <div className="container-custom">
           <motion.div {...fadeUpView()} className="text-center mb-16">
-            <span className="section-label !text-violet-600">Testimonios</span>
+            <span className="section-label">Testimonios</span>
             <h2 className="text-4xl md:text-5xl font-black">Lo que dicen nuestros pacientes</h2>
           </motion.div>
 
@@ -276,16 +274,14 @@ export default function Home() {
                 <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm h-full flex flex-col">
                   <div className="flex gap-0.5 mb-5">
                     {Array.from({ length: t.stars }).map((_, j) => (
-                      <span key={j} className="text-yellow-400 text-xl">★</span>
+                      <span key={j} className="text-orange-400 text-xl">★</span>
                     ))}
                   </div>
                   <p className="text-gray-600 flex-grow leading-relaxed mb-6 text-sm italic">
                     "{t.text}"
                   </p>
                   <div className="flex items-center gap-3 pt-4 border-t border-gray-100">
-                    <div
-                      className={`w-10 h-10 rounded-full bg-gradient-to-br ${t.color} flex items-center justify-center text-white font-black text-sm flex-shrink-0`}
-                    >
+                    <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${t.color} flex items-center justify-center text-white font-black text-sm flex-shrink-0`}>
                       {t.initials}
                     </div>
                     <span className="font-semibold text-gray-800">{t.name}</span>
@@ -299,13 +295,10 @@ export default function Home() {
 
       {/* ── CTA ── */}
       <section className="py-28 hero-gradient relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-        <motion.div
-          {...fadeUpView()}
-          className="container-custom text-center relative z-10"
-        >
-          <span className="inline-block glass text-teal-300 text-sm font-semibold px-4 py-2 rounded-full mb-6">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-black/20 rounded-full blur-3xl" />
+        <motion.div {...fadeUpView()} className="container-custom text-center relative z-10">
+          <span className="inline-block glass text-orange-300 text-sm font-semibold px-4 py-2 rounded-full mb-6">
             ¿Listo para empezar?
           </span>
           <h2 className="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
@@ -318,7 +311,7 @@ export default function Home() {
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
               to="/citas"
-              className="bg-gradient-to-r from-blue-400 to-teal-400 hover:from-blue-500 hover:to-teal-500 text-white font-black px-10 py-5 rounded-2xl transition-all duration-300 shadow-2xl shadow-blue-500/20 hover:-translate-y-1 text-xl"
+              className="bg-gradient-to-r from-orange-500 to-orange-700 hover:from-orange-600 hover:to-orange-800 text-white font-black px-10 py-5 rounded-2xl transition-all duration-300 shadow-2xl shadow-orange-500/20 hover:-translate-y-1 text-xl"
             >
               Agendar Cita Ahora
             </Link>

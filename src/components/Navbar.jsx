@@ -61,15 +61,15 @@ export default function Navbar() {
                 to={path}
                 className={`font-medium transition-all duration-200 relative group text-sm ${
                   isActive(path)
-                    ? scrolled ? 'text-blue-600' : 'text-teal-300'
+                    ? scrolled ? 'text-orange-600' : 'text-orange-300'
                     : scrolled
-                    ? 'text-gray-600 hover:text-blue-600'
+                    ? 'text-gray-600 hover:text-orange-600'
                     : 'text-white/75 hover:text-white'
                 }`}
               >
                 {label}
                 <span
-                  className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-blue-500 transition-all duration-200 ${
+                  className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-orange-500 transition-all duration-200 ${
                     isActive(path) ? 'w-full' : 'w-0 group-hover:w-full'
                   }`}
                 />
@@ -83,7 +83,7 @@ export default function Navbar() {
                 <Link
                   to="/mis-citas"
                   className={`text-sm font-medium transition-colors duration-200 ${
-                    scrolled ? 'text-gray-600 hover:text-blue-600' : 'text-white/75 hover:text-white'
+                    scrolled ? 'text-gray-600 hover:text-orange-600' : 'text-white/75 hover:text-white'
                   }`}
                 >
                   Mis Citas
@@ -100,14 +100,14 @@ export default function Navbar() {
                 <Link
                   to="/login"
                   className={`text-sm font-medium transition-colors duration-200 ${
-                    scrolled ? 'text-gray-600 hover:text-blue-600' : 'text-white/75 hover:text-white'
+                    scrolled ? 'text-gray-600 hover:text-orange-600' : 'text-white/75 hover:text-white'
                   }`}
                 >
                   Iniciar Sesión
                 </Link>
                 <Link
                   to="/register"
-                  className="text-sm font-bold bg-gradient-to-r from-blue-500 to-teal-500 hover:from-blue-600 hover:to-teal-600 text-white px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 transition-all duration-200 hover:-translate-y-0.5"
+                  className="text-sm font-bold bg-gradient-to-r from-orange-500 to-orange-700 hover:from-orange-600 hover:to-orange-800 text-white px-5 py-2.5 rounded-xl shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 transition-all duration-200 hover:-translate-y-0.5"
                 >
                   Registrarse
                 </Link>
@@ -141,8 +141,8 @@ export default function Navbar() {
                   to={path}
                   className={`block px-5 py-3 font-medium transition-colors ${
                     isActive(path)
-                      ? 'text-blue-600 bg-blue-50'
-                      : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50'
+                      ? 'text-orange-600 bg-orange-50'
+                      : 'text-gray-700 hover:text-orange-600 hover:bg-gray-50'
                   }`}
                 >
                   {label}
@@ -151,7 +151,7 @@ export default function Navbar() {
               <div className="border-t border-gray-100 mt-2 pt-3 px-5 pb-2 flex flex-col gap-2">
                 {isLoggedIn ? (
                   <>
-                    <Link to="/mis-citas" className="text-gray-700 hover:text-blue-600 py-2 font-medium">
+                    <Link to="/mis-citas" className="text-gray-700 hover:text-orange-600 py-2 font-medium">
                       Mis Citas
                     </Link>
                     <button onClick={handleLogout} className="text-left text-red-500 py-2 font-medium">
@@ -160,12 +160,12 @@ export default function Navbar() {
                   </>
                 ) : (
                   <>
-                    <Link to="/login" className="text-gray-700 hover:text-blue-600 py-2 font-medium">
+                    <Link to="/login" className="text-gray-700 hover:text-orange-600 py-2 font-medium">
                       Iniciar Sesión
                     </Link>
                     <Link
                       to="/register"
-                      className="text-center bg-gradient-to-r from-blue-500 to-teal-500 text-white font-bold py-3 rounded-xl"
+                      className="text-center bg-gradient-to-r from-orange-500 to-orange-700 text-white font-bold py-3 rounded-xl"
                     >
                       Registrarse
                     </Link>
